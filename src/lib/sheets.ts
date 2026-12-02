@@ -1,4 +1,4 @@
-import sheetsData from '../_sheets.json' with { type: 'json' }
+import sheetsData from '../sheets.json' with { type: 'json' }
 
 interface SheetEntry {
   path: string

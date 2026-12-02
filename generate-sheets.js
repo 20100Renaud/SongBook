@@ -20,7 +20,7 @@ function scan(dir, category = "") {
         .relative(path.resolve(__dirname, "public"), fullPath)
         .replace(/\\/g, "/");
       sheets.push({
-        path: BASE_PREFIX + "sheets/" + relativePath,
+        path: BASE_PREFIX + relativePath,
         category: category,
         title: entry.name.replace(".pdf", ""),
       });
