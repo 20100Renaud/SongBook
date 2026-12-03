@@ -1,9 +1,9 @@
 import sheetsData from '../sheets.json' with { type: 'json' }
 
-interface SheetEntry {
-  path: string
-  category: string
+export interface SheetEntry {
   title: string
+  category: string
+  pages: string[]
 }
 
 export const sheets: SheetEntry[] = sheetsData.sheets

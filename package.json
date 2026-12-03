@@ -5,15 +5,15 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "predev": "node generate-sheets.js",
     "build": "tsc -b && vite build",
+    "prebuild": "node generate-sheets.js",
     "lint": "eslint .",
     "preview": "vite preview"
   },
   "dependencies": {
-    "@react-pdf-viewer/core": "^3.12.0",
-    "@react-pdf-viewer/default-layout": "^3.12.0",
     "@tailwindcss/vite": "^4.3.5",
-    "pdfjs-dist": "^3.11.174",
+    "lucide-react": "^1.87.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "tailwindcss": "^4.3.5"
@@ -33,6 +33,7 @@
     "globals": "^17.14.0",
     "typescript": "~6.0.3",
     "typescript-eslint": "^8.73.0",
-    "vite": "^8.4.0"
+    "vite": "^8.4.0",
+    "vite-plugin-pwa": "^2.0.0"
   }
 }

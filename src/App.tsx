@@ -1,10 +1,12 @@
 import { useState, useMemo } from 'react'
 import { sheets } from './lib/sheets'
 import { SheetCard } from './components/SheetCard'
-import { PdfViewerModal } from './components/PdfViewerModal'
+import { ImageViewerModal } from './components/ViewerModal'
+import { InstallButton } from './components/InstallButton'
 
 export default function App() {
-  const [selectedFile, setSelectedFile] = useState<string | null>(null)
+  const [selectedSheet, setSelectedSheet] =
+    useState<(typeof sheets)[number] | null>(null)
   const [search, setSearch] = useState('')
   const [category, setCategory] = useState('')
 
@@ -22,15 +24,23 @@ export default function App() {
     })
   }, [search, category])
 
+  const partitionCount = sheets.filter(
+    (sheet) => sheet.category === 'Partitions'
+  ).length
+
   return (
     <div className="min-h-screen bg-stone-50">
       <header className="bg-white border-b border-stone-200">
-        <div className="max-w-6xl mx-auto px-6 py-6">
-          <h1 className="text-3xl font-bold text-stone-800">🎵 SongBook</h1>
-          <p className="text-stone-500 mt-1">
-            {sheets.length} partition{sheets.length > 1 ? 's' : ''}
-          </p>
+        <div className="flex max-w-6xl mx-auto px-6 py-6">
+          <span className="w-20 text-6xl">🎵</span>
+          <div className="">
+            <h1 className="text-3xl font-bold text-stone-800"> SongBook</h1>
+            <p className="text-stone-500 mt-1">
+              {partitionCount} partition{partitionCount > 1 ? 's' : ''}
+            </p>
+          </div>
         </div>
+        <InstallButton />
       </header>
 
       <div className="max-w-6xl mx-auto px-6 py-4">
@@ -50,7 +60,7 @@ export default function App() {
                 onClick={() => setCategory(cat === 'Tous' ? '' : cat)}
                 className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors
                   ${category === (cat === 'Tous' ? '' : cat)
-                    ? 'bg-amber-500 text-white'
+                    ? 'bg-indigo-500 text-white'
                     : 'bg-white text-stone-600 border border-stone-300 hover:bg-stone-100'
                   }`}
               >
@@ -70,20 +80,20 @@ export default function App() {
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {filtered.map((sheet) => (
               <SheetCard
-                key={sheet.path}
+                key={`${sheet.category}-${sheet.title}`}
                 title={sheet.title}
-                file={sheet.path}
-                category={sheet.category || 'Sans catégorie'}
-                onClick={() => setSelectedFile(sheet.path)}
+                category={sheet.category}
+                onClick={() => setSelectedSheet(sheet)}
               />
             ))}
           </div>
         )}
       </main>
 
-      <PdfViewerModal
-        fileUrl={selectedFile}
-        onClose={() => setSelectedFile(null)}
+      <ImageViewerModal
+        title={selectedSheet?.title ?? ''}
+        pages={selectedSheet?.pages ?? []}
+        onClose={() => setSelectedSheet(null)}
       />
     </div>
   )

@@ -12,5 +12,20 @@ Application de stockage et de visualisation de documents mucicaux comme des part
 
 Générer la bibliothèque
 ```
-node generate-sheets.js
+npm run build
+```
+
+Visualiser la version déployée
+```
+npm run preview
+```
+
+Developpement
+```
+npm run dev
+```
+
+Déploiement (Actions)
+```
+Push
 ```

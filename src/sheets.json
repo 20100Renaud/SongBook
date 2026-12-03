@@ -1,14 +1,25 @@
 {
   "sheets": [
     {
-      "path": "/SongBook/sheets/Partitions/Kaolin - Partons vite.pdf",
-      "category": "Partitions",
-      "title": "Kaolin - Partons vite"
+      "title": "C",
+      "category": "Accords",
+      "pages": [
+        "/SongBook/sheets/Accords/C/Kaolin - Partons vite.webp"
+      ]
     },
     {
-      "path": "/SongBook/sheets/Partitions/Les Innocents - L'autre Finistere.pdf",
+      "title": "Kaolin - Partons vite",
       "category": "Partitions",
-      "title": "Les Innocents - L'autre Finistere"
+      "pages": [
+        "/SongBook/sheets/Partitions/Kaolin - Partons vite/Kaolin - Partons vite.webp"
+      ]
+    },
+    {
+      "title": "Les Innocents - L'autre Finistere",
+      "category": "Partitions",
+      "pages": [
+        "/SongBook/sheets/Partitions/Les Innocents - L'autre Finistere/Les Innocents - L'autre Finistere.webp"
+      ]
     }
   ]
 }

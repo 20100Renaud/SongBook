@@ -1,6 +1,6 @@
 {
-  "name": "Partisong",
-  "short_name": "Partisong",
+  "name": "SongBook",
+  "short_name": "SongBook",
   "start_url": "./",
   "scope": "./",
   "icons": [
