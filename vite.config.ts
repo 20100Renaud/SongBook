@@ -25,7 +25,13 @@ export default defineConfig({
         name: 'SongBook',
         short_name: 'SongBook',
         description: 'Ma bibliothèque de partitions musicales',
+
+        start_url: '/SongBook/',
+        scope: '/SongBook/',
+        display: 'standalone',
+
         theme_color: '#78716c',
+        background_color: '#fafaf9',
 
         icons: [
           {
