@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react'
-import { Download } from "lucide-react";
+import { Download, SquareArrowUpExit } from "lucide-react";
 
 
 interface BeforeInstallPromptEvent extends Event {
@@ -69,12 +69,11 @@ export function InstallButton() {
 
   if (installed) return null
 
-  // Sur les autres navigateurs, on conserve le bouton
-  // uniquement lorsque le navigateur propose l'installation.
+
   if (platform === 'other' && !deferredPrompt) return null
 
   return (
-    <div className="fixed bottom-6 right-6 z-50 flex flex-col items-end gap-3">
+    <div className="fixed bottom-6 left-1/2 -translate-y-1/2 z-50 flex flex-col items-end gap-3">
 
       {showHelp && (
         <div className="bg-white rounded-xl shadow-xl border
@@ -86,16 +85,18 @@ export function InstallButton() {
 
           {platform === 'ios' ? (
             <p>
-              1. Appuie sur le bouton <strong>Partager</strong>
-              {' '}dans Safari (le carré avec une flèche vers le haut).
+              Sur iPhone et iPad, ouvrir SongBook dans Safari pour pouvoir l'installer
               <br /><br />
-              2. Sélectionne <strong>Sur l'écran d'accueil</strong>.
+              1. Appuier sur le bouton <SquareArrowUpExit />
+              {' '}dans Safari .
               <br /><br />
-              3. Appuie sur <strong>Ajouter</strong>.
+              2. Sélectionner <strong>Sur l'écran d'accueil</strong>.
+              <br /><br />
+              3. Appuier sur <strong>Ajouter</strong>.
             </p>
           ) : (
             <p>
-              Dans le menu de ton navigateur (⋮), sélectionne
+              Dans le menu du navigateur (⋮), sélectionner
               <strong> Installer l'application </strong>
               ou <strong> Ajouter à l'écran d'accueil </strong>.
             </p>

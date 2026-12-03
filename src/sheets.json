@@ -1,13 +1,6 @@
 {
   "sheets": [
     {
-      "title": "C",
-      "category": "Accords",
-      "pages": [
-        "/SongBook/sheets/Accords/C/Kaolin - Partons vite.webp"
-      ]
-    },
-    {
       "title": "Kaolin - Partons vite",
       "category": "Partitions",
       "pages": [
@@ -19,6 +12,13 @@
       "category": "Partitions",
       "pages": [
         "/SongBook/sheets/Partitions/Les Innocents - L'autre Finistere/Les Innocents - L'autre Finistere.webp"
+      ]
+    },
+    {
+      "title": "Tablature",
+      "category": "Accords",
+      "pages": [
+        "/SongBook/sheets/Accords/Tablature/Accords.webp"
       ]
     }
   ]

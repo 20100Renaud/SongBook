@@ -1,3 +1,4 @@
+
 import { useEffect, useState } from 'react'
 
 interface ImageViewerModalProps {
@@ -6,7 +7,7 @@ interface ImageViewerModalProps {
   onClose: () => void
 }
 
-export function ImageViewerModal({
+export function ViewerModal({
   title,
   pages,
   onClose,
@@ -20,6 +21,7 @@ export function ImageViewerModal({
   useEffect(() => {
     if (pages.length === 0) return
 
+    const previousOverflow = document.body.style.overflow
     document.body.style.overflow = 'hidden'
 
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -37,69 +39,63 @@ export function ImageViewerModal({
     window.addEventListener('keydown', handleKeyDown)
 
     return () => {
-      document.body.style.overflow = ''
+      document.body.style.overflow = previousOverflow
       window.removeEventListener('keydown', handleKeyDown)
     }
   }, [pages, onClose])
 
   if (pages.length === 0) return null
 
+  const hasMultiplePages = pages.length > 1
+
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center
-        bg-black/80 backdrop-blur-sm p-2 sm:p-4"
+      className="fixed inset-0 z-50 bg-black flex items-center justify-center"
       onClick={onClose}
     >
+      {/* Document */}
       <div
-        className="bg-white rounded-xl shadow-2xl w-full max-w-5xl
-          h-[96vh] flex flex-col overflow-hidden"
+        className="absolute inset-0 flex items-center justify-center"
         onClick={e => e.stopPropagation()}
       >
-        {/* Header */}
-        <div className="flex items-center justify-between px-4 py-3
-          border-b border-stone-200 gap-3">
+        <img
+          key={pages[currentPage]}
+          src={pages[currentPage]}
+          alt={`${title} - page ${currentPage + 1}`}
+          className="block w-auto h-auto max-w-full max-h-full object-contain"
+        />
+      </div>
 
-          <h2 className="text-base font-semibold text-stone-800 truncate">
-            {title}
-          </h2>
+      {/* Fermeture */}
+      <button
+        onClick={onClose}
+        aria-label="Fermer"
+        className="absolute top-4 right-4 z-20
+          w-11 h-11 flex items-center justify-center
+          rounded-full bg-black/50 text-white
+          text-2xl hover:bg-black/75 transition-colors"
+      >
+        ✕
+      </button>
 
-          <button
-            onClick={onClose}
-            className="flex-shrink-0 w-9 h-9 rounded-lg
-              text-stone-500 hover:bg-stone-100"
-            aria-label="Fermer"
-          >
-            ✕
-          </button>
-        </div>
-
-        {/* Image */}
-        <div className="flex-1 min-h-0 overflow-auto bg-stone-100
-          flex items-center justify-center p-2">
-
-          <img
-            key={pages[currentPage]}
-            src={pages[currentPage]}
-            alt={`${title} - page ${currentPage + 1}`}
-            className="max-w-full max-h-full object-contain"
-          />
-        </div>
-
-        {/* Navigation */}
-        <div className="flex items-center justify-center gap-6
-          px-4 py-3 border-t border-stone-200">
-
+      {/* Navigation : uniquement si plusieurs pages */}
+      {hasMultiplePages && (
+        <div
+          className="absolute bottom-5 left-1/2 -translate-x-1/2 z-20
+            flex items-center gap-5 px-4 py-2
+            rounded-full bg-black/70 text-white backdrop-blur-sm"
+          onClick={e => e.stopPropagation()}
+        >
           <button
             onClick={() => setCurrentPage(p => Math.max(0, p - 1))}
             disabled={currentPage === 0}
-            className="px-4 py-2 rounded-lg bg-stone-100
-              hover:bg-stone-200 disabled:opacity-30
-              disabled:cursor-not-allowed"
+            aria-label="Page précédente"
+            className="text-xl px-2 disabled:opacity-30"
           >
-            ← Précédent
+            ←
           </button>
 
-          <span className="text-sm text-stone-600 tabular-nums">
+          <span className="text-sm tabular-nums whitespace-nowrap">
             {currentPage + 1} / {pages.length}
           </span>
 
@@ -108,14 +104,13 @@ export function ImageViewerModal({
               Math.min(pages.length - 1, p + 1)
             )}
             disabled={currentPage === pages.length - 1}
-            className="px-4 py-2 rounded-lg bg-stone-100
-              hover:bg-stone-200 disabled:opacity-30
-              disabled:cursor-not-allowed"
+            aria-label="Page suivante"
+            className="text-xl px-2 disabled:opacity-30"
           >
-            Suivant →
+            →
           </button>
         </div>
-      </div>
+      )}
     </div>
   )
 }

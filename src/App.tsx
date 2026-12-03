@@ -1,7 +1,7 @@
 import { useState, useMemo } from 'react'
 import { sheets } from './lib/sheets'
 import { SheetCard } from './components/SheetCard'
-import { ImageViewerModal } from './components/ViewerModal'
+import { ViewerModal } from './components/ViewerModal'
 import { InstallButton } from './components/InstallButton'
 
 export default function App() {
@@ -90,7 +90,7 @@ export default function App() {
         )}
       </main>
 
-      <ImageViewerModal
+      <ViewerModal
         title={selectedSheet?.title ?? ''}
         pages={selectedSheet?.pages ?? []}
         onClose={() => setSelectedSheet(null)}
