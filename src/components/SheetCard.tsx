@@ -27,7 +27,7 @@ export function SheetCard({
             : 'bg-stone-100 group-hover:bg-amber-50'
           }`}
         >
-          {isAccords ? '🎸' : '🎼'}
+          {isAccords ? '🎼' : '🎵'}
         </div>
 
         <div className="flex-1 min-w-0">
