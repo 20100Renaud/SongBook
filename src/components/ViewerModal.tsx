@@ -73,7 +73,7 @@ export function ViewerModal({
         className="absolute top-4 right-4 z-20
           w-11 h-11 flex items-center justify-center
           rounded-full bg-black/50 text-white
-          text-2xl hover:bg-black/75 transition-colors"
+          text-2xl hover:bg-black/75 transition-colors cursor-pointer"
       >
         ✕
       </button>

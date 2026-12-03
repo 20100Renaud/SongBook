@@ -7,6 +7,8 @@ import { InstallButton } from './components/InstallButton'
 export default function App() {
   const [selectedSheet, setSelectedSheet] =
     useState<(typeof sheets)[number] | null>(null)
+  const [lastViewedSheet, setLastViewedSheet] =
+    useState<(typeof sheets)[number] | null>(null)
   const [search, setSearch] = useState('')
   const [category, setCategory] = useState('')
 
@@ -32,7 +34,11 @@ export default function App() {
     <div className="min-h-screen bg-stone-50">
       <header className="bg-white border-b border-stone-200">
         <div className="flex max-w-6xl mx-auto px-6 py-6">
-          <span className="w-20 text-6xl">🎵</span>
+          <img
+            src={`${import.meta.env.BASE_URL}logo.png`}
+            alt="SongBook"
+            className="w-20 h-20 object-contain"
+          />
           <div className="">
             <h1 className="text-3xl font-bold text-stone-800"> SongBook</h1>
             <p className="text-stone-500 mt-1">
@@ -45,14 +51,30 @@ export default function App() {
 
       <div className="max-w-6xl mx-auto px-6 py-4">
         <div className="flex flex-col sm:flex-row gap-4">
-          <input
-            type="text"
-            placeholder="Rechercher une partition..."
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-            className="flex-1 px-4 py-2 rounded-lg border border-stone-300
-                      focus:outline-none focus:ring-1 focus:ring-indigo-500"
-          />
+          <div className="relative flex-1">
+            <input
+              type="text"
+              placeholder="Rechercher une partition..."
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              className="w-full appearance-none px-4 py-2 pr-10 rounded-lg border border-indigo-300
+              focus:outline-none focus:ring-1 focus:ring-indigo-500"
+            />
+
+            {search && (
+              <button
+                type="button"
+                onClick={() => setSearch('')}
+                className="absolute right-3 top-1
+                  text-stone-400 hover:text-stone-700
+                  text-xl font-bold cursor-pointer"
+                aria-label="Effacer la recherche"
+                title="Effacer la recherche"
+              >
+                ×
+              </button>
+            )}
+          </div>
 
           <div className="flex flex-wrap gap-2">
             {categories.map((cat) => (
@@ -78,13 +100,20 @@ export default function App() {
             Aucune partition trouvée.
           </p>
         ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="space-y-2">
             {filtered.map((sheet) => (
               <SheetCard
                 key={`${sheet.category}-${sheet.title}`}
                 title={sheet.title}
                 category={sheet.category}
-                onClick={() => setSelectedSheet(sheet)}
+                active={
+                  lastViewedSheet?.title === sheet.title &&
+                  lastViewedSheet?.category === sheet.category
+                }
+                onClick={() => {
+                  setSelectedSheet(sheet)
+                  setLastViewedSheet(sheet)
+                }}
               />
             ))}
           </div>
