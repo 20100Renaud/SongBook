@@ -67,7 +67,7 @@ if (!self.define) {
     });
   };
 }
-define(['./workbox-afac4cd2'], (function (workbox) { 'use strict';
+define(['./workbox-5d155c7a'], (function (workbox) { 'use strict';
 
   self.skipWaiting();
   workbox.clientsClaim();
@@ -81,7 +81,7 @@ define(['./workbox-afac4cd2'], (function (workbox) { 'use strict';
     "revision": "10c685921328664961b623043a6be42f"
   }, {
     "url": "index.html",
-    "revision": "0.cgs8ot5hgl8"
+    "revision": "0.9asva92vq94"
   }], {});
   workbox.cleanupOutdatedCaches();
   workbox.registerRoute(new workbox.NavigationRoute(workbox.createHandlerBoundToURL("index.html"), {
@@ -96,8 +96,9 @@ define(['./workbox-afac4cd2'], (function (workbox) { 'use strict';
       statuses: [0, 200]
     })]
   }), 'GET');
-  workbox.registerRoute(/\/sheets\/.*\.webp$/i, new workbox.CacheFirst({
+  workbox.registerRoute(/\/sheets\/.*\.webp$/i, new workbox.NetworkFirst({
     "cacheName": "songbook-sheets-cache",
+    "networkTimeoutSeconds": 3,
     plugins: [new workbox.ExpirationPlugin({
       maxEntries: 1000,
       maxAgeSeconds: 31536000

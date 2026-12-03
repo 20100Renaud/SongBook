@@ -75,9 +75,10 @@ export default defineConfig({
           },
           {
             urlPattern: /\/sheets\/.*\.webp$/i,
-            handler: 'CacheFirst',
+            handler: 'NetworkFirst',
             options: {
               cacheName: 'songbook-sheets-cache',
+              networkTimeoutSeconds: 3,
               expiration: {
                 maxEntries: 1000,
                 maxAgeSeconds: 60 * 60 * 24 * 365,
