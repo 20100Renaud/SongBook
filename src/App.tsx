@@ -31,15 +31,15 @@ export default function App() {
   ).length
 
   return (
-    <div className="min-h-screen bg-stone-50">
+    <div className="relative min-h-screen bg-stone-50">
       <header className="bg-white border-b border-stone-200">
-        <div className="flex max-w-6xl mx-auto px-6 py-6">
+        <div className="flex max-w-6xl mx-auto px-6 py-">
           <img
             src={`${import.meta.env.BASE_URL}logo.png`}
             alt="SongBook"
             className="w-20 h-20 object-contain"
           />
-          <div className="">
+          <div className="mt-2">
             <h1 className="text-3xl font-bold text-stone-800"> SongBook</h1>
             <p className="text-stone-500 mt-1">
               {partitionCount} partition{partitionCount > 1 ? 's' : ''}
