@@ -1,6 +1,13 @@
 {
   "sheets": [
     {
+      "title": "Jeff Buckley - Hallelujah",
+      "category": "Partitions",
+      "pages": [
+        "/SongBook/sheets/Partitions/Jeff Buckley - Hallelujah/Jeff Buckley - Hallelujah.webp"
+      ]
+    },
+    {
       "title": "Kaolin - Partons vite",
       "category": "Partitions",
       "pages": [
@@ -22,10 +29,10 @@
       ]
     },
     {
-      "title": "Tablature",
+      "title": "Positions - Accords",
       "category": "Accords",
       "pages": [
-        "/SongBook/sheets/Accords/Tablature/Accords.webp"
+        "/SongBook/sheets/Accords/Positions - Accords/Accords.webp"
       ]
     }
   ]

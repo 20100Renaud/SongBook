@@ -46,7 +46,7 @@ export function SheetCard({
         {/* Titre et artiste */}
         <div className="flex-1 flex flex-col justify-between min-w-0 self-stretch">
           <h3 className="font-semibold text-stone-800 truncate">
-            {songTitle || title}
+            {songTitle || category}
           </h3>
 
           {artist && (
