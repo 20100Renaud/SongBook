@@ -120,11 +120,14 @@ export default function App() {
         )}
       </main>
 
-      <ViewerModal
-        title={selectedSheet?.title ?? ''}
-        pages={selectedSheet?.pages ?? []}
-        onClose={() => setSelectedSheet(null)}
-      />
+      {selectedSheet && (
+        <ViewerModal
+          key={`${selectedSheet.category}-${selectedSheet.title}`}
+          title={selectedSheet.title}
+          pages={selectedSheet.pages}
+          onClose={() => setSelectedSheet(null)}
+        />
+      )}
     </div>
   )
 }

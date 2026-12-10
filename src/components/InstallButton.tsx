@@ -14,34 +14,46 @@ interface BeforeInstallPromptEvent extends Event {
   userChoice: Promise<{ outcome: 'accepted' | 'dismissed' }>
 }
 
+type Platform = 'ios' | 'android' | 'other'
+
+function detectPlatform(): Platform {
+  if (typeof navigator === 'undefined') return 'other'
+
+  const ua = navigator.userAgent
+
+  const isIOS =
+    /iPad|iPhone|iPod/.test(ua) ||
+    (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)
+
+  const isAndroid = /Android/i.test(ua)
+
+  return isIOS ? 'ios' : isAndroid ? 'android' : 'other'
+}
+
+function detectInstalled(): boolean {
+  if (typeof window === 'undefined' || typeof navigator === 'undefined') {
+    return false
+  }
+
+  return (
+    window.matchMedia('(display-mode: standalone)').matches ||
+    ('standalone' in navigator && navigator.standalone === true)
+  )
+}
+
 export function InstallButton() {
   const [deferredPrompt, setDeferredPrompt] =
     useState<BeforeInstallPromptEvent | null>(null)
 
-  const [platform, setPlatform] =
-    useState<'ios' | 'android' | 'other'>('other')
+  const [platform] = useState<Platform>(detectPlatform)
 
-  const [installed, setInstalled] = useState(false)
+  const [installed, setInstalled] = useState(detectInstalled)
+
   const [showHelp, setShowHelp] = useState(false)
   const [copied, setCopied] = useState(false)
   const [copyError, setCopyError] = useState(false)
 
   useEffect(() => {
-    const ua = navigator.userAgent
-
-    const isIOS =
-      /iPad|iPhone|iPod/.test(ua) ||
-      (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)
-
-    const isAndroid = /Android/i.test(ua)
-
-    const standalone =
-      window.matchMedia('(display-mode: standalone)').matches ||
-      ('standalone' in navigator && navigator.standalone === true)
-
-    setPlatform(isIOS ? 'ios' : isAndroid ? 'android' : 'other')
-    setInstalled(standalone)
-
     const handleBeforeInstall = (event: Event) => {
       event.preventDefault()
       setDeferredPrompt(event as BeforeInstallPromptEvent)

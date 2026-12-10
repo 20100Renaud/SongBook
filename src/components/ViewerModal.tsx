@@ -15,10 +15,6 @@ export function ViewerModal({
   const [currentPage, setCurrentPage] = useState(0)
 
   useEffect(() => {
-    setCurrentPage(0)
-  }, [pages])
-
-  useEffect(() => {
     if (pages.length === 0) return
 
     const previousOverflow = document.body.style.overflow
@@ -78,7 +74,7 @@ export function ViewerModal({
         ✕
       </button>
 
-      {/* Navigation : uniquement si plusieurs pages */}
+      {/* Navigation */}
       {hasMultiplePages && (
         <div
           className="absolute bottom-5 left-1/2 -translate-x-1/2 z-20
@@ -100,9 +96,9 @@ export function ViewerModal({
           </span>
 
           <button
-            onClick={() => setCurrentPage(p =>
-              Math.min(pages.length - 1, p + 1)
-            )}
+            onClick={() =>
+              setCurrentPage(p => Math.min(pages.length - 1, p + 1))
+            }
             disabled={currentPage === pages.length - 1}
             aria-label="Page suivante"
             className="text-xl px-2 disabled:opacity-30"

@@ -2,6 +2,6 @@
 /// <reference types="vite-plugin-pwa/client" />
 
 declare module '*.json' {
-  const content: any
+  const content: unknown
   export default content
 }
